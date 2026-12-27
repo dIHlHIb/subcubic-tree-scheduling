@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Please cite this research note if you use its results."
+type: software
+title: "A sharp density threshold for periodic matching schedules on subcubic trees"
+authors:
+  - name: "dIHlHIb"
+version: "1.0.0"
+license:
+  - CC-BY-4.0
+  - MIT

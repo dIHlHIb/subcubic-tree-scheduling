@@ -1,0 +1,89 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=1in]{geometry}
+\usepackage{lmodern}
+\usepackage{xcolor}
+\definecolor{accent}{rgb}{0.01,0.34,0.36}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={dIHlHIb},pdftitle={A sharp density threshold for periodic matching schedules on subcubic trees}}
+\widowpenalty=10000
+\clubpenalty=10000
+\begin{document}
+{\LARGE\bfseries\raggedright A sharp density threshold for periodic matching schedules on subcubic trees\par}
+{\large dIHlHIb}\hfill 26 December 2026\par\medskip
+{\small\textbf{Abstract.} In Decision Poly Scheduling the edges of a graph with periods $f_e$ must be scheduled by daily matchings so that every edge $e$ occurs in every $f_e$ consecutive days. Biktairov et al.\ asked whether poly density at most $5/6$ guarantees a schedule. Mack answered this in the negative with a graph that contains a triangle. We show that the answer is also negative for trees, and that $5/6$ is the exact boundary for trees of maximum degree three. We give a tree with 28 vertices, maximum degree three and poly density exactly $5/6$ that has no schedule. Every finite tree of maximum degree at most three and poly density strictly below $5/6$ has a schedule repeating every 12 days. Both statements, including the value of the density, are proved in Lean 4 for weights in an arbitrary ordered field.\par}
+\par\medskip{\large\bfseries\color{accent} 1   The question\par}\nopagebreak[4]
+In Decision Poly Scheduling, each edge of a finite simple undirected graph must occur in a matching at least once in every $f_e$ consecutive days. The periods $f_e$ are positive integers. A schedule chooses one matching on each day starting at day zero. The term period here bounds a gap. Extra occurrences are allowed. In [2, pp.\ 5--6, Eq.\ (1) and Definition 2.2] a run of $d$ days without an edge contributes $d+1$ to its recurrence time, including at the start. Thus the bound on recurrence is exactly this window condition. Connectivity is not required.\par
+G\k{a}sieniec, Smith and Wild [1] introduced Polyamorous Scheduling, of which this is the decision version, and its fractional density. Biktairov et al. [2, Question 6.1, p. 29] ask whether poly density at most $5/6$ guarantees a schedule. They proved sufficiency at $1/4$. For stars the problem is pinwheel scheduling, for which Kawamura [3] proved sufficiency at $5/6$. For general independence systems, Mendoza-Cadena et al.\ [4] use a density defined by fractional covers, and prove that $1/2$ suffices for matroids. By linear programming duality their density equals poly density when the independent sets are matchings, but matchings do not form a matroid in general.\par
+Question 6.1 was answered in the negative by Mack [5] in October 2026, with a proof in Lean. The example there is a triangle with two pendant edges. Its density is $3/4+1/X$, where the period $X$ of one edge is arbitrary, so infeasible graphs with density arbitrarily close to $3/4$ exist. That graph has a cycle. We show that the answer is also negative for trees, with the following sharp boundary on a class that includes paths and branching trees.\par
+\textbf{Theorem.} Every finite tree of maximum degree at most three and poly density strictly less than $5/6$ has a schedule repeating every 12 days. There is a tree with 28 vertices, maximum degree three and poly density exactly $5/6$ with no schedule. Thus the minimum density of an infeasible tree in this class is attained.\par
+\par\medskip{\large\bfseries\color{accent} 2   The density test and the tree\par}\nopagebreak[4]
+In the notation of [2, Definition 4.4], for nonempty edge set $E$ the density is\par
+{\centering $\displaystyle d = \max_z\, 1/(\max_M\, \sum _{e\in M} z_e f_e).$\par}
+Here $z$ ranges over nonnegative edge weights summing to one and $M$ ranges over maximal matchings. Nonnegative weights allow us to use all matchings. Put $d=0$ for an empty edge set. Write $L_v=\sum _{e:\,v\in e}1/f_e$ for the load at a vertex. Taking $z_e=1/(L_v f_e)$ on its incident edges and zero elsewhere shows $d\ge L_v$ when $L_v>0$.\par
+On a tree $d=\max_v L_v$. The edgeless case follows by convention. Otherwise, let $Q$ be a common multiple of the periods. Use $Q\,\max_v L_v$ colors and give edge $e$ a set of $Q/f_e$ colors. Work away from a root. At each vertex assign disjoint sets to its child edges avoiding the parent colors. The load bound gives enough colors. Each color is a matching and the average of its weighted sums is $1/\max_v L_v$, proving the upper bound.\par
+Build a branch with a center incident to a leaf edge of period 6 and two disjoint arms. Each arm follows edges of periods 3 and 2 from the center to a fork with two leaf edges of periods 4 and 12. Call one of the two 4-edges the outlet. Take three copies and identify just their outlet leaves to a single vertex. There are 27 edges. Each branch starts as a ten-vertex tree. The identification gives $1+3\cdot9=28$ vertices, preserves connectivity, and creates neither a cycle nor parallel edges. The maximum degree is three. The loads at center, intermediate vertex and fork are all $5/6$. The shared vertex has load $3/4$. In this picture of one branch the numbers in parentheses are vertices, as in the programs, and the others are periods. The outlet joins 4 to the shared vertex 0. The other copies add 9 and 18 to all nonzero vertex numbers.\par
+\begin{center}\small\begin{minipage}{7.6cm}\begin{verbatim}
+ (5)             (2)             (9)
+  |               |               |
+ 12               6              12
+  |               |               |
+ (4)--2--(3)--3--(1)--3--(6)--2--(7)
+  |                               |
+  4                               4
+  |                               |
+ (0)                             (8)
+\end{verbatim}\end{minipage}\end{center}
+\par\medskip{\large\bfseries\color{accent} 3   Why the three branches cannot share a terminal\par}\nopagebreak[4]
+We may reason on a schedule extending in both time directions. A one-sided schedule would yield such a schedule by taking two equal states of the vector of times since last occurrence, after all edges have appeared, and repeating the intervening segment. Indeed, ages are bounded by the periods minus one and the state update is deterministic given the matching. Repetition preserves the gap bounds, including across the join.\par
+Consider one branch. At either vertex between a 2-edge and a 3-edge, one of those edges occurs daily. Otherwise the 2-edge must occur on both adjacent days, leaving three days without the 3-edge.\par
+Call an occurrence of either 12-edge a mark. A mark at $t$ forces the 3-edge on its arm at $t$, since the 2-edge is unavailable. The 2-edge occurs at $t-1$ and $t+1$. The arm's 4-edge cannot occur on any of these three days, so it must occur at $t-2$ and $t+2$. This forces the same 3-edge at both those times. The other 3-edge must occur at $t-1$ and $t+1$ to meet its own three-day windows. Thus the center has a forced five-day alternation and the 6-edge must occur at $t-3$ and $t+3$.\par
+Two marks on different arms cannot coincide, since both would require their own 3-edge. No mark can follow another by one through five days. Its forced five-day alternation would contain the first mark's forced 6-edge at $t+3$. Three marks would span at least 13 consecutive days, while each 12-day interval needs one from each arm. Thus each such interval contains precisely two marks, one per arm. Sliding that interval one day shows the mark pattern repeats after 12 days on each arm. The separation bound makes the two marks six days apart.\par
+\par\medskip{\large\bfseries\color{accent} 4   The outlet residues\par}\nopagebreak[4]
+Take the mark on the outlet arm as day 0. The center uses this arm's 3-edge on residues $10,0,2$ and, around the other mark, $5,7$ modulo 12. The two occupied five-day intervals and the forced 6-edges account for all days. At all other residues the corresponding 2-edge is in use. Residue 0 is taken at the fork by the mark itself. Hence the outlet can occur only on\par
+{\centering $\displaystyle S = \{2,5,7,10\} \, (\mathrm{mod}\, 12).$\par}
+All four are necessary. Residues 2 and 10 were forced directly. The intervals from 3 to 6 and from 6 to 9 force residues 5 and 7. These local conditions are consistent in isolation. Use the forced center pattern, complement each arm's 3-edge with its 2-edge, put its own 12-edge at its mark and its 4-edge on the four remaining free days.\par
+The only shifts disjoint from $S$ are 1, 6 and 11, since the difference set $S-S$ modulo 12 is $\{0,2,3,4,5,7,8,9,10\}$. The differences of distinct elements of $\{1,6,11\}$ are $2,5,7,10$ modulo 12, all forbidden. After translating the first branch to shift zero, two more mutually disjoint shifts are impossible. This proves the negative half of the theorem.\par
+\par\medskip{\large\bfseries\color{accent} 5   A schedule below the boundary\par}\nopagebreak[4]
+Classify periods by $2,3,4,5,6,7,8,13$. Class 8 covers 8 through 12, class 13 covers all larger periods, and the others denote exact periods. Period 1 violates the load bound. Multiply the lower bounds on their reciprocal loads by 420 to get integer weights\par
+{\centering $\displaystyle (210,140,105,84,70,60,35,0).$\par}
+Every triple at a vertex has weight less than 350. Pad missing edges with class 13. Padding here is a formal device, and the slots assigned to a missing edge can simply be left empty.\par
+For each class the following list gives representatives of allowed daily patterns. Each bracketed list denotes its residues and every cyclic translate is allowed. The gaps including wraparound are at most the class label.\par
+{\centering\begin{tabular}{rl}
+class&patterns\\
+2&[0,1,3,4,6,8,10], [0,2,4,6,8,10]\\
+3&[0,3,6,9], [0,2,5,6,9]\\
+4&[0,3,6,8], [0,2,5,8], [0,4,8]\\
+5&[0,3,7], [0,2,7], [0,4,8]\\
+6&[0,6], [0,2,7]\\
+7&[0,6], [0,5]\\
+8&[0,6], [0,4]\\
+13&[0]
+\end{tabular}\par}
+\textbf{Finite lemma.} In any ordered triple of weight less than 350, every allowed pattern for the first class extends to pairwise disjoint patterns for all three classes.\par
+Proof by enumeration. For each class $p$, form the set $A_p$ of distinct masks obtained by summing $2^{(i+j)\,\mathrm{mod}\,12}$ over each representative's entries $i$ for shifts $0\le j<12$. For each permitted triple $(p,q,r)$ and each $x\in A_p$, count a failure if all pairs $(y,z)\in A_q\times A_r$ have a common bit in at least one of $(x,y),(x,z),(y,z)$. The 7,501 tests give zero failures. The function extension in \texttt{check.py} implements this entire check directly, using exact fractions for the weights.\par
+Root a nontrivial tree at a leaf. Take any allowed pattern on its incident edge. At each subsequent vertex apply the lemma with that edge from the parent first and the at most two child edges next. No such edge has already been assigned at its other end because the graph is a tree. The assignments agree at both ends and are disjoint at every vertex, so each day gives a matching. The period bounds on the masks finish the proof. A tree without edges uses empty matchings.\par
+\par\medskip{\large\bfseries\color{accent} 6   Independent check of the obstruction\par}\nopagebreak[4]
+The check program also reconstructs the tree and supplies a ten-color certificate with $12/f_e$ colors per edge. To verify infeasibility independently of the forced-residue argument, it enumerates all possible outlet masks in the middle twelve days of a 36-day schedule on a single branch.\par
+Start every edge's absence counter at zero. For each matching reset the included edges' counters to zero and add one to the others. Reject a state when some counter reaches its edge period. Keep the counters and the exact outlet history for days 12 through 23. Equal states at a given time can be merged because the update is determined by the state and the next matching.\par
+It suffices to use matchings maximal with respect to adding private edges, with the outlet decision held fixed. Extending any daily matching in this way preserves its outlet history and can only decrease absence counters. The program obtains exactly the twelve rotations of $S$ and finds no disjoint triple. This argument excludes even a feasible first 36 days. A second check in \texttt{audit.py} drops days 0 and 35 after using them to force the 2--3 complement on days 1 through 34. Fill any center idles with the private 6-edge. Enumerate center words obeying the three center windows and forbidding adjacent uses of the same 3-edge. At each fork, only days of its 3-edge are free. Test subsets for its 12-edge, then subsets of remaining days for its 4-edge, allowing idles inside the recorded interval. Outside that interval all remaining free days can be filled by the 4-edge. This relaxation gives the same twelve masks, each realized by a periodic branch.\par
+\par\medskip{\large\bfseries\color{accent} 7   Lean proof\par}\nopagebreak[4]
+The directory \texttt{lean} contains a proof of the theorem for Lean 4.19.0 without further libraries. The file \texttt{Defs.lean} has all definitions: instance, matching, feasible schedule, poly density as the maximum over $z$ of one over the maximum over maximal matchings, and tree as a graph with exactly one simple path between any two vertices. The statement \texttt{sharp\_threshold} in \texttt{Main.lean} is the theorem of Section 1. The statement \texttt{question\_answer} is the negative answer to Question 6.1. Also proved are $d\ge L_v$ for every graph, $d=\max_v L_v$ for every tree, and the last sentence of the theorem. In particular \texttt{tree\_density\_exists} proves attainment for trees, and \texttt{schedule\_from\_loads} uses only the strict local inequalities, the tree hypothesis and the degree bound.\par
+Lean's core library has no real numbers. The statements hold for weights and densities in any ordered field, with the axioms listed in \texttt{Defs.lean}. That the real numbers satisfy these axioms is standard and is not proved there. For the rational numbers it is proved. The proof uses only the axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.\par
+The Lean proof of the obstruction follows Sections 3 and 4 on the first 36 days alone, using only windows that lie within them. So it does not use the extension to both time directions, and it proves the statement of Section 6 that already 36 days are impossible (\texttt{junction\_not\_36} in \texttt{Junction.lean}). The finite lemma of Section 5 is checked by the Lean kernel on a table of all rotations of the printed patterns. The programs and their counts are not part of the Lean proof.\par
+\clearpage{\large\bfseries\color{accent} 8   Limits and review status\par}\nopagebreak[4]
+The construction below the threshold uses degree at most three and acyclicity. It does not give a universal sufficient density for all graphs or settle the case of general trees. Acyclicity cannot be dropped, since the graph of [5] has maximum degree three and is infeasible at densities below $5/6$. By [5] the threshold for all graphs is at most $3/4$. We make no claim of minimum order or minimum schedule period.\par
+AI systems wrote the proofs, programs and text. Independent AI reviews re-derived the arguments, checked the formal statements and tested finite cases with separate programs. No human expert or journal has reviewed this work. We found the earlier answer [5] and no earlier sharp threshold for subcubic trees. This search does not establish priority.\par
+\par\medskip{\large\bfseries\color{accent} References\par}\nopagebreak[4]\raggedright
+{\small [1] L. G\k{a}sieniec, B. Smith and S. Wild. Polyamorous Scheduling. FUN 2024, LIPIcs 291, article 15. DOI 10.4230/LIPIcs.FUN.2024.15.}\par
+{\small [2] Y. Biktairov, L. G\k{a}sieniec, W. P. Jiamjitrak, Namrata, B. Smith and S. Wild. Simple approximation algorithms for Polyamorous Scheduling. arXiv:2411.06292, 2024, pp. 5--6, 15, 29. SOSA 2025, DOI 10.1137/1.9781611978315.23.}\par
+{\small [3] A. Kawamura. Proof of the Density Threshold Conjecture for Pinwheel Scheduling. STOC 2024. Also arXiv:2606.27104.}\par
+{\small [4] M. Mendoza-Cadena, A. Merino, M. A. Nielsen and K. Schewior. Combinatorial Perpetual Scheduling: Existence and Computation of Low-Height Schedules. ICALP 2026, LIPIcs 374, article 142. Also arXiv:2602.11826.}\par
+{\small [5] G. A. Mack. The 5/6-Poly-Density Question has answer no (Lean-verified). Software, 12 October 2026. DOI 10.5281/zenodo.23309437, \url{https://github.com/GabeeeM/poly-density-5-6}.}\par
+\end{document}
